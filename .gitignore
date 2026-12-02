@@ -1,0 +1,16 @@
+# build output
+obj/
+out/
+bin/
+*.dll
+*.pdb
+
+# local voice banks (large, DCS-derived audio - ship as a release asset instead)
+voice/
+
+# archives
+*.zip
+
+# OS noise
+Thumbs.db
+.DS_Store
