@@ -31,8 +31,8 @@ SimplePlanes 2\
       └─ com.sp2.realalerts.rwr.cfg
 ```
 
-Voice clips are **not** shipped in this repository (they are DCS-derived audio).
-Grab the release archive, or drop your own `<cue>.wav` files (44.1 kHz / 16-bit /
+Voice clips are **not** shipped in this repository or in the release archives
+(they are DCS-derived audio). Drop your own `<cue>.wav` files (44.1 kHz / 16-bit /
 mono) into `voice\zh-CN-military\`. Missing cues fall back to synthetic beeps.
 
 ## Voice alerts (`SP2RealAlerts.dll`)
