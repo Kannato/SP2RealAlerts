@@ -46,6 +46,10 @@ namespace SP2RealAlerts
 
         private Rwr _rwr;
         private float _scale = 1f;
+        // Authored at 1080p. With auto-scale on, the effective multiplier follows
+        // screen height, so a 4K panel renders the same apparent size as 1080p.
+        private float _userScale = 1f;
+        private bool _autoScale = true;
         private int _offsetX;
         private int _offsetY;
         private bool _cockpitOnly = true;
@@ -78,14 +82,17 @@ namespace SP2RealAlerts
             get { return Mathf.Repeat(Time.unscaledTime * 2f, 1f) < 0.5f; }
         }
 
-        internal void Configure(Rwr rwr, float scale, int offsetX, int offsetY, bool cockpitOnly,
+        internal void Configure(Rwr rwr, float scale, bool autoScale, int offsetX, int offsetY,
+            bool cockpitOnly,
             bool enabled, bool sourceNames, float innerRingKm, float outerRingKm,
             string colorHex, string contactLabel, string mlwsLabel, string launchLabel, string lockLabel,
             string searchLabel, string unknownLabel, float fontSize, float fontCondense,
             float iconSize, string iconPath)
         {
             _rwr = rwr;
-            _scale = Mathf.Clamp(scale, 0.2f, 3f);
+            _userScale = Mathf.Clamp(scale, 0.2f, 3f);
+            _autoScale = autoScale;
+            _scale = _userScale;
             _offsetX = offsetX;
             _offsetY = offsetY;
             _cockpitOnly = cockpitOnly;
@@ -145,10 +152,14 @@ namespace SP2RealAlerts
             if (!InCockpit()) return;
             if (Screen.width < 64 || Screen.height < 64) return;
 
+            _scale = _userScale * (_autoScale
+                ? Mathf.Clamp(Screen.height / 1080f, 0.5f, 4f)
+                : 1f);
             float s = _scale;
             float outer = BaseOuterRadius * s;
             float second = BaseSecondRadius * s;
-            Vector2 center = new Vector2(Screen.width * 0.5f + _offsetX, Screen.height * 0.5f + _offsetY);
+            Vector2 center = new Vector2(Screen.width * 0.5f + _offsetX * s,
+                Screen.height * 0.5f + _offsetY * s);
 
             EnsureFrame(outer, second);
             if (_frame == null) return;

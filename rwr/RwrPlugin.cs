@@ -51,6 +51,8 @@ namespace SP2RealAlerts
                 "Show the on-screen RWR display.\n是否显示屏幕上的 RWR 界面。");
             ConfigEntry<float> uiScale = Config.Bind("RWR UI", "Scale", 1f,
                 "Display size multiplier (0.4 - 3). 1 = 304 px outer ring at 1080p.\n界面缩放倍数（0.4–3）。1 表示 1080p 下外圈直径 304 像素。");
+            ConfigEntry<bool> uiAutoScale = Config.Bind("RWR UI", "AutoScale", true,
+                "Scale the display with screen height so 1080p and 4K look identical. Off = Scale is used literally.\n界面随屏幕高度自动缩放（1080p = 1 倍，4K = 2 倍），关掉后完全按 Scale 的数值。");
             ConfigEntry<int> uiOffsetX = Config.Bind("RWR UI", "OffsetX", -725,
                 "Horizontal offset from screen centre, in pixels.\n相对屏幕中心的水平偏移（像素），负值向左。");
             ConfigEntry<int> uiOffsetY = Config.Bind("RWR UI", "OffsetY", 30,
@@ -159,7 +161,8 @@ namespace SP2RealAlerts
             }
 
             RwrOverlay overlay = host.AddComponent<RwrOverlay>();
-            overlay.Configure(rwr, uiScale.Value, uiOffsetX.Value, uiOffsetY.Value, uiCockpitOnly.Value,
+            overlay.Configure(rwr, uiScale.Value, uiAutoScale.Value, uiOffsetX.Value, uiOffsetY.Value,
+                uiCockpitOnly.Value,
                 uiEnabled.Value, uiSourceNames.Value, ringInnerKm, ringOuterKm,
                 uiColour.Value, uiContact.Value, uiMlws.Value, uiLaunch.Value, uiLock.Value, uiSearch.Value,
                 uiUnknown.Value, uiFontSize.Value, uiFontCondense.Value, uiIconSize.Value, uiIconPath.Value);
